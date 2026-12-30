@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=cjs --external:obsidian --charset=utf8 --outfile=main.js",
+    "bundles": "esbuild entry.js --bundle --format=cjs --platform=node --external:obsidian --outfile=test/bundle.js && esbuild src/clouds/index.js --bundle --format=cjs --external:obsidian --outfile=test/clouds.bundle.js && esbuild test/paths.mjs --bundle --platform=node --outfile=test/paths.out.js",
+    "test": "npm run build && npm run bundles && for f in full contract copy settings start resume long plugin enc limiter paths.out; do echo \"== $f\"; node test/$f.js || exit 1; done"
+  },
+  "devDependencies": { "esbuild": "0.24.0", "fake-indexeddb": "6", "jsdom": "24", "@xmldom/xmldom": "0.9", "eslint": "8" }
+}

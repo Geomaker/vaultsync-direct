@@ -1,0 +1,10 @@
+{
+  "id": "vaultsync-direct",
+  "name": "VaultSync Direct",
+  "version": "0.11.7",
+  "minAppVersion": "1.11.4",
+  "description": "Synchronize your vault directly with cloud storage.",
+  "author": "Geomaker",
+  "fundingUrl": "https://www.donationalerts.com/r/geomaker",
+  "isDesktopOnly": false
+}

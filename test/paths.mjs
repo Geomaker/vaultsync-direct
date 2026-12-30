@@ -1,0 +1,14 @@
+import assert from "assert";
+import { shouldSyncPath, DEFAULT_EXCLUDE } from "../src/syncPaths.js";
+const ok = (path, ...exclude) => shouldSyncPath(path, { exclude });
+for (const p of ["Thumbs.db", "a/b/thumbs.DB", "x/Desktop.ini", "~$report.docx", "d/~$r.xlsx"]) assert(!ok(p, ...DEFAULT_EXCLUDE), p);
+for (const p of ["report.docx", "a~$.md", "Thumbs.db.md", "my-desktop.ini.txt"]) assert(ok(p, ...DEFAULT_EXCLUDE), p);
+assert(!ok("Архив/a.md", "Архив") && !ok("x/Архив/a.md", "Архив") && ok("Архивный/a.md", "Архив"));
+assert(!ok("Архив/a.md", "/Архив") && ok("x/Архив/a.md", "/Архив"));
+assert(!ok("n/Черновики/a.md", "n/Черновики") && ok("m/n/Черновики/a.md", "n/Черновики"));
+assert(!ok("a/b.tmp", "*.tmp") && ok("a/b.tmpx", "*.tmp") && !ok("f?.md".replace("?", "1"), "f?.md"));
+assert(!ok("p/q/r/x.log", "p/**/x.log") && ok("p/a/b.md", "p/*.md") && !ok("p/a.md", "p/*.md"));
+assert(!ok("a(1)+[x].md", "a(1)+[x].md") && ok("a.md", "", "  ", "/"));
+for (const p of [".obsidian/app.json", "a/.trash/x", ".DS_Store"]) assert(!ok(p));
+assert(!shouldSyncPath("vaultsync-settings.json", { include: ["vaultsync-settings.json"] }) && ok("notes/vaultsync-settings.json"));
+console.log("path rules passed");

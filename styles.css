@@ -1,0 +1,111 @@
+.vaultsync-settings .vaultsync-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.vaultsync-settings .vaultsync-folder label {
+  font-weight: var(--font-semibold);
+}
+
+.vaultsync-settings .vaultsync-help,
+.vaultsync-settings .vaultsync-last-sync {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.vaultsync-settings .vaultsync-folder-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  user-select: text;
+}
+
+.vaultsync-settings .vaultsync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 0 12px;
+}
+
+.vaultsync-settings .vaultsync-actions button {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: var(--input-height);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  padding: 6px 12px;
+}
+
+.vaultsync-settings .vaultsync-status-line {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+  margin: 8px 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.vaultsync-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.vaultsync-status { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.vaultsync-status.is-running { color: var(--text-accent); }
+.vaultsync-status.is-error { color: var(--text-error); }
+.vaultsync-status-icon { display: inline-flex; }
+.vaultsync-status-icon svg { width: 14px; height: 14px; }
+@keyframes vaultsync-rotate { to { transform: rotate(360deg); } }
+.vaultsync-status.is-running .vaultsync-status-icon svg, .vaultsync-spin svg { animation: vaultsync-rotate 1.2s linear infinite; }
+.vaultsync-group { margin-top: 12px; }
+.vaultsync-group > summary { cursor: pointer; font-weight: var(--font-semibold); font-size: var(--font-ui-medium); padding: 8px 0; border-top: 1px solid var(--background-modifier-border); }
+.vaultsync-search { width: 100%; margin-top: 12px; }
+.vaultsync-hidden { display: none !important; }
+.vaultsync-wide { flex-direction: column; align-items: stretch; }
+.vaultsync-wide .setting-item-control { justify-content: stretch; }
+.vaultsync-wide textarea { width: 100%; min-height: 9em; resize: vertical; }
+.vaultsync-stack .setting-item-control { flex-wrap: wrap; }
+.vaultsync-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.vaultsync-choices { display: flex; flex-direction: column; gap: 8px; }
+.vaultsync-choices button, .vaultsync-actions button { white-space: normal; height: auto; min-height: var(--input-height); }
+.is-mobile .vaultsync-stack, .is-phone .vaultsync-stack { flex-direction: column; align-items: stretch; }
+.is-mobile .vaultsync-stack .setting-item-control { flex-direction: column; align-items: stretch; }
+.is-mobile .vaultsync-stack button { width: 100%; }
+.vaultsync-preview, .vaultsync-preview * { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; cursor: text; }
+.vaultsync-modal .vaultsync-preview { font-size: var(--font-ui-smaller); line-height: 1.35; max-height: 55vh; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+.vaultsync-modal .setting-item { padding-bottom: 0; }
+.is-mobile .vaultsync-modal .vaultsync-preview { font-size: 12px; max-height: 50vh; }
+.vaultsync-note { margin: 0 0 6px; font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.vaultsync-folders { max-height: 40vh; overflow: auto; margin-top: 8px; }
+.vaultsync-modal .modal-content, .vaultsync-modal { max-height: 85vh; overflow: auto; }
+/* Phones: buttons in dialogs are stacked and grow with their text. */
+.vaultsync-modal button { height: auto; min-height: var(--input-height); white-space: normal; line-height: 1.3; padding-top: 8px; padding-bottom: 8px; }
+.vaultsync-modal .vaultsync-note { margin: 2px 0 10px; }
+.is-mobile .vaultsync-modal .vaultsync-actions, .is-mobile .vaultsync-modal .vaultsync-choices, .is-mobile .vaultsync-modal .setting-item, .is-mobile .vaultsync-modal .setting-item-control, .is-mobile .vaultsync-modal .modal-button-container { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.is-mobile .vaultsync-modal button, .is-mobile .vaultsync-modal input { width: 100%; flex: 0 0 auto; margin: 0; }
+@media (max-width: 600px) {
+  .vaultsync-modal .vaultsync-actions, .vaultsync-modal .setting-item-control { flex-direction: column; align-items: stretch; }
+  .vaultsync-modal button { width: 100%; }
+}
+/* Buttons standing together never touch. */
+.vaultsync-modal .vaultsync-actions, .vaultsync-modal .vaultsync-choices, .vaultsync-modal .setting-item-control, .vaultsync-modal .modal-button-container, .vaultsync-settings .setting-item-control, .vaultsync-settings .vaultsync-actions { gap: 12px; row-gap: 12px; }
+.is-mobile .vaultsync-modal button + button, .is-mobile .vaultsync-settings .vaultsync-stack button + button { margin-top: 4px; }
+.is-mobile .vaultsync-settings .vaultsync-stack .setting-item-control { gap: 12px; }
+.vaultsync-modal .vaultsync-count { margin-bottom: 16px; }
+.vaultsync-support { text-align: center; margin: 24px 0 8px; padding: 16px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-l, 12px); }
+.vaultsync-support p { margin: 0 0 12px; color: var(--text-muted); }
+.vaultsync-support-button { display: inline-block; padding: 8px 20px; border-radius: 999px; background: var(--interactive-accent); color: var(--text-on-accent); text-decoration: none; font-weight: 600; }
+.vaultsync-support-button:hover { background: var(--interactive-accent-hover); color: var(--text-on-accent); text-decoration: none; }
