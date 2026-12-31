@@ -1,4 +1,5 @@
 {
+  "name": "vaultsync-direct",
   "private": true,
   "scripts": {
     "build": "esbuild src/main.js --bundle --format=cjs --external:obsidian --charset=utf8 --outfile=main.js",
