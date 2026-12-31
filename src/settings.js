@@ -187,6 +187,8 @@ var VaultSyncSettingsTab = class extends obsidian.PluginSettingTab {
           this.display();
         }
       }));
+      const connection = g.createDiv();
+      p.cloud.render(this, connection);
       const connected = p.isConnected();
       let typed = p.folderName;
       this.vsRow(g, "chooseFolder").setDesc(connected ? p.cloud.displayPath(s) : t("connectFirst")).setClass("vaultsync-wide").addText((input) => {
@@ -199,11 +201,11 @@ var VaultSyncSettingsTab = class extends obsidian.PluginSettingTab {
         await p.chooseFolder();
         this.display();
       }));
+      this.vsRow(g, "encryption", "encryptionDesc").addButton((b) => b.setButtonText(t("enableEncryption")).onClick(() => void p.enableEncryption())).addButton((b) => b.setButtonText(t("unlock")).onClick(() => void p.unlock())).addButton((b) => b.setButtonText(t("useRecovery")).onClick(() => void p.unlock(true)));
+      this.vsRow(g, "copyMerge", "copyMergeDesc").addButton((b) => b.setButtonText(t("open")).onClick(() => void p.openCopyDialog()));
       const limit = s.maxFileMB ? t("limitNow", { size: s.maxFileMB }) : t("limitNone");
       new obsidian.Setting(g).setName(t("bigFiles")).setDesc(t("limit_" + s.cloud) + " " + t("limitMemory") + " " + limit).addButton((b) => b.setButtonText(t("changeLimit")).onClick(() => this.vsShow("safety", t("maxFile"))));
-      const connection = g.createDiv();
-      p.cloud.render(this, connection);
-      new obsidian.Setting(connection).setName(t("chunked")).setDesc(t(p.cloud.parts === "ready" ? "chunked_" + s.cloud : "chunked_" + p.cloud.parts)).addToggle((tg) => {
+      new obsidian.Setting(g).setName(t("chunked")).setDesc(t(p.cloud.parts === "ready" ? "chunked_" + s.cloud : "chunked_" + p.cloud.parts)).addToggle((tg) => {
         tg.setValue(p.cloud.parts === "ready" && !!s.chunked[s.cloud]).onChange(async (v) => {
           s.chunked = { ...s.chunked, [s.cloud]: v };
           await redraw();
@@ -219,8 +221,6 @@ var VaultSyncSettingsTab = class extends obsidian.PluginSettingTab {
         await redraw();
       }));
       if (s.cloudMode === "parallel") this.vsToggle(g, "journal", "journalDesc", "journal");
-      this.vsRow(g, "copyMerge", "copyMergeDesc").addButton((b) => b.setButtonText(t("open")).onClick(() => void p.openCopyDialog()));
-      this.vsRow(g, "encryption", "encryptionDesc").addButton((b) => b.setButtonText(t("enableEncryption")).onClick(() => void p.enableEncryption())).addButton((b) => b.setButtonText(t("unlock")).onClick(() => void p.unlock())).addButton((b) => b.setButtonText(t("useRecovery")).onClick(() => void p.unlock(true)));
     });
     section("schedule", (g) => {
       const mobile = obsidian.Platform.isMobile, own = current(s);

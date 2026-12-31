@@ -25,7 +25,7 @@ Synchronize your vault directly with your own cloud storage, on desktop and mobi
 - **Network use:** vault files and sync metadata are sent to the storage you choose. The plugin contacts `cloud-api.yandex.net` and `oauth.yandex.ru` (plus the transfer addresses Yandex returns), `api.dropboxapi.com`, `content.dropboxapi.com` and `www.dropbox.com`, or your WebDAV server.
 - **Access:** Yandex Disk can be limited to the app folder or given access to the whole disk, as you choose. Dropbox uses an app folder.
 - **Vault access:** the plugin reads, writes and deletes files in your vault in order to synchronize them.
-- **Clipboard:** used by the copy and paste buttons.
+- **Clipboard:** the plugin only writes to it, when you press a copy button (log, export path). It never reads it.
 - **Credentials:** tokens and passwords are kept in Obsidian's secret storage. Exported settings do not include them.
 - **No telemetry, no ads.**
 
@@ -62,7 +62,7 @@ The plugin is free. If it helps you, you can [support its development on Donatio
 - Файлы и служебные данные передаются только в выбранное облако (адреса перечислены выше).
 - Для Яндекс Диска можно дать доступ к папке приложения или ко всему диску.
 - Плагин читает, изменяет и удаляет файлы хранилища ради синхронизации.
-- Буфер обмена используется кнопками копирования и вставки.
+- Плагин только записывает в буфер обмена по кнопкам копирования (журнал, путь экспорта) и не читает его.
 - Токены и пароли лежат в защищённом хранилище Obsidian и не попадают в экспорт настроек.
 - Телеметрии и рекламы нет.
 - Шифрование включается по желанию. Без пароля зашифрованные данные не восстановить.

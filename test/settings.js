@@ -99,8 +99,8 @@ const settle = () => new Promise((r) => setTimeout(r, 30));
   assert(el.textContent.includes(p.t("dropboxDesc")) && !el.textContent.includes(p.t("davUrl")) && !el.textContent.includes(p.t("yandex")));
   p.settings.dropbox.folder = "Notes"; tab.display(); assert(el.textContent.includes(p.t("connectFirst")), "folder is off until connected"); assert(find("chooseFolder", "text").disabled); assert(find("chooseFolder", "button").disabled);
   app.secretStorage.getSecret = (k) => k.endsWith("-dropbox") ? JSON.stringify({ accessToken: "t" }) : null; tab.display(); assert(el.textContent.includes("/Notes")); assert(!find("chooseFolder", "text").disabled); app.secretStorage.getSecret = () => null;
-  // the folder comes right after the cloud list
-  const names = [...el.querySelectorAll("details[data-id=cloud] .setting-item")].map((x) => x.firstChild.textContent); assert.strictEqual(names.indexOf(p.t("chooseFolder")), names.indexOf(p.t("cloud")) + 1, names.join("|"));
+  // order: cloud list, connection, folder, encryption
+  const names = [...el.querySelectorAll("details[data-id=cloud] .setting-item")].map((x) => x.firstChild.textContent); const at = ["cloud", "chooseFolder", "encryption"].map((k) => names.indexOf(p.t(k))); assert(at[0] >= 0 && at[0] + 1 < at[1] && at[1] < at[2], names.join("|"));
   await find("cloud").fire("yandex"); await settle(); tab.display(); assert(!el.textContent.includes(p.t("dropboxDesc")));
   await find("cloud").fire("dropbox"); await settle(); tab.display();
   assert(el.textContent.includes(p.t("ownHistoryDesc")) && el.textContent.includes(p.t("limit_dropbox")) && !el.textContent.includes(p.t("cloudCopyList")));
